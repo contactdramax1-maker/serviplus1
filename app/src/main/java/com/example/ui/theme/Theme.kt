@@ -55,8 +55,29 @@ fun MyApplicationTheme(
   val colors = if (darkTheme) DarkServiColors else LightServiColors
   val colorScheme = if (darkTheme) ServiFlatDarkColorScheme else ServiFlatLightColorScheme
 
+  val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+  val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+  val screenWidthDp = configuration.screenWidthDp.coerceAtLeast(320)
+
+  // Facteur d'échelle typographique adaptatif selon la largeur réelle de l'écran du téléphone
+  // (petits écrans ~320-350dp, écrans standards ~360-411dp, grands écrans 412dp+)
+  // tout en limitant les zooms système extrêmes qui cassent les mises en page multi-colonnes.
+  val widthTypographyFactor = when {
+    screenWidthDp < 340 -> 0.88f
+    screenWidthDp < 365 -> 0.94f
+    screenWidthDp <= 420 -> 1.0f
+    screenWidthDp <= 480 -> 1.04f
+    else -> 1.08f
+  }
+  val clampedUserFontScale = baseDensity.fontScale.coerceIn(0.90f, 1.12f)
+  val adaptiveDensity = androidx.compose.ui.unit.Density(
+    density = baseDensity.density,
+    fontScale = (clampedUserFontScale * widthTypographyFactor).coerceIn(0.85f, 1.15f)
+  )
+
   CompositionLocalProvider(
-    LocalServiColors provides colors
+    LocalServiColors provides colors,
+    androidx.compose.ui.platform.LocalDensity provides adaptiveDensity
   ) {
     MaterialTheme(
       colorScheme = colorScheme,
