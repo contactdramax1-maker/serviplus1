@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">ServiPlus</string>
+    <string name="location_goma">Goma, Nord-Kivu</string>
+    <string name="search_placeholder">Que recherchez-vous ?</string>
+    <string name="btn_image">Image</string>
+    <string name="badge_nine_plus">+9</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_categories">Catégorie</string>
+    <string name="nav_cart">Panier</string>
+    <string name="nav_offers">Offres</string>
+    <string name="nav_profile">Profil</string>
+    <string name="fab_quick_message">+ Message</string>
+    <string name="cd_hamburger_menu">Menu principal</string>
+    <string name="cd_serviplus_logo">Logo ServiPlus</string>
+    <string name="cd_location">Localisation Goma, Nord-Kivu</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_messages">Messagerie</string>
+    <string name="cd_image_search">Recherche par image</string>
+    <string name="cd_voice_search">Recherche vocale</string>
+    <string name="cd_search_submit">Lancer la recherche</string>
+    <string name="cd_qr_code">Scanner un code QR</string>
+    <string name="cd_central_cart">Grand panier central</string>
+    <string name="cd_quick_fab">Bouton flottant rapide et message</string>
+</resources>

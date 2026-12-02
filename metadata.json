@@ -1,0 +1,6 @@
+{
+  "name": "ServiPlus",
+  "description": "Plateforme de services et marketplace locale à Goma, Nord-Kivu avec recherche multimodale, messagerie et offres.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
